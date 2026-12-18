@@ -1,0 +1,39 @@
+Sort  (cost=23766.91..23770.18 rows=1310 width=40) (actual time=42.039..42.659 rows=2 loops=1)
+  Sort Key: (count(*)) DESC, r.name
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=49 read=13674 dirtied=1 written=1
+  ->  Finalize GroupAggregate  (cost=23367.19..23699.08 rows=1310 width=40) (actual time=42.023..42.643 rows=2 loops=1)
+        Group Key: r.name
+        Buffers: shared hit=46 read=13674 dirtied=1 written=1
+        ->  Gather Merge  (cost=23367.19..23672.88 rows=2620 width=40) (actual time=42.017..42.637 rows=6 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=46 read=13674 dirtied=1 written=1
+              ->  Sort  (cost=22367.17..22370.44 rows=1310 width=40) (actual time=39.643..39.646 rows=2 loops=3)
+                    Sort Key: r.name
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=46 read=13674 dirtied=1 written=1
+                    Worker 0:  Sort Method: quicksort  Memory: 25kB
+                    Worker 1:  Sort Method: quicksort  Memory: 25kB
+                    ->  Partial HashAggregate  (cost=22286.24..22299.34 rows=1310 width=40) (actual time=39.618..39.624 rows=2 loops=3)
+                          Group Key: r.name
+                          Batches: 1  Memory Usage: 73kB
+                          Buffers: shared hit=30 read=13674 dirtied=1 written=1
+                          Worker 0:  Batches: 1  Memory Usage: 73kB
+                          Worker 1:  Batches: 1  Memory Usage: 73kB
+                          ->  Hash Join  (cost=39.48..22267.67 rows=3715 width=32) (actual time=0.067..39.096 rows=2781 loops=3)
+                                Hash Cond: (trips.type_id = r.type_id)
+                                Buffers: shared hit=30 read=13674 dirtied=1 written=1
+                                ->  Parallel Seq Scan on trips  (cost=0.00..22218.41 rows=3715 width=2) (actual time=0.024..38.388 rows=2781 loops=3)
+                                      Filter: (start_station_id = 117)
+                                      Rows Removed by Filter: 544125
+                                      Buffers: shared read=13673 dirtied=1 written=1
+                                ->  Hash  (cost=23.10..23.10 rows=1310 width=34) (actual time=0.014..0.015 rows=2 loops=3)
+                                      Buckets: 2048  Batches: 1  Memory Usage: 17kB
+                                      Buffers: shared hit=2 read=1
+                                      ->  Seq Scan on rider_types r  (cost=0.00..23.10 rows=1310 width=34) (actual time=0.010..0.011 rows=2 loops=3)
+                                            Buffers: shared hit=2 read=1
+Planning:
+  Buffers: shared hit=199 read=31 dirtied=3
+Planning Time: 1.231 ms
+Execution Time: 42.862 ms

@@ -1,0 +1,27 @@
+Sort  (cost=13151.50..13154.78 rows=1310 width=40) (actual time=53.579..53.583 rows=2 loops=1)
+  Sort Key: (count(*)) DESC, r.name
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=6 read=5468
+  ->  HashAggregate  (cost=13070.58..13083.68 rows=1310 width=40) (actual time=53.540..53.548 rows=2 loops=1)
+        Group Key: r.name
+        Batches: 1  Memory Usage: 73kB
+        Buffers: shared read=5468
+        ->  Hash Join  (cost=140.99..13026.00 rows=8915 width=32) (actual time=1.702..52.117 rows=8342 loops=1)
+              Hash Cond: (trips.type_id = r.type_id)
+              Buffers: shared read=5468
+              ->  Bitmap Heap Scan on trips  (cost=101.52..12963.05 rows=8915 width=2) (actual time=1.675..50.447 rows=8342 loops=1)
+                    Recheck Cond: (start_station_id = 117)
+                    Heap Blocks: exact=5457
+                    Buffers: shared read=5467
+                    ->  Bitmap Index Scan on idx_start  (cost=0.00..99.29 rows=8915 width=0) (actual time=1.021..1.022 rows=8342 loops=1)
+                          Index Cond: (start_station_id = 117)
+                          Buffers: shared read=10
+              ->  Hash  (cost=23.10..23.10 rows=1310 width=34) (actual time=0.016..0.017 rows=2 loops=1)
+                    Buckets: 2048  Batches: 1  Memory Usage: 17kB
+                    Buffers: shared read=1
+                    ->  Seq Scan on rider_types r  (cost=0.00..23.10 rows=1310 width=34) (actual time=0.012..0.013 rows=2 loops=1)
+                          Buffers: shared read=1
+Planning:
+  Buffers: shared hit=232 read=36 dirtied=3
+Planning Time: 0.891 ms
+Execution Time: 53.775 ms

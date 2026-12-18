@@ -1,0 +1,29 @@
+Limit  (cost=4675.13..4675.14 rows=5 width=44) (actual time=5.853..5.856 rows=5 loops=1)
+  Buffers: shared hit=6 read=657
+  ->  Sort  (cost=4675.13..4678.30 rows=1270 width=44) (actual time=5.851..5.853 rows=5 loops=1)
+        Sort Key: (count(*)) DESC, s.station_id
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=6 read=657
+        ->  HashAggregate  (cost=4641.33..4654.03 rows=1270 width=44) (actual time=5.797..5.815 rows=157 loops=1)
+              Group Key: s.station_id
+              Batches: 1  Memory Usage: 81kB
+              Buffers: shared read=657
+              ->  Hash Join  (cost=59.43..4633.31 rows=1604 width=36) (actual time=0.266..5.645 rows=720 loops=1)
+                    Hash Cond: (trips.start_station_id = s.station_id)
+                    Buffers: shared read=657
+                    ->  Bitmap Heap Scan on trips  (cost=20.86..4590.52 rows=1604 width=4) (actual time=0.132..5.348 rows=720 loops=1)
+                          Recheck Cond: (end_station_id = 497)
+                          Heap Blocks: exact=649
+                          Buffers: shared read=652
+                          ->  Bitmap Index Scan on idx_end  (cost=0.00..20.46 rows=1604 width=0) (actual time=0.073..0.073 rows=720 loops=1)
+                                Index Cond: (end_station_id = 497)
+                                Buffers: shared read=3
+                    ->  Hash  (cost=22.70..22.70 rows=1270 width=36) (actual time=0.123..0.124 rows=613 loops=1)
+                          Buckets: 2048  Batches: 1  Memory Usage: 54kB
+                          Buffers: shared read=5
+                          ->  Seq Scan on stations s  (cost=0.00..22.70 rows=1270 width=36) (actual time=0.008..0.062 rows=613 loops=1)
+                                Buffers: shared read=5
+Planning:
+  Buffers: shared hit=118 read=31
+Planning Time: 0.862 ms
+Execution Time: 5.990 ms

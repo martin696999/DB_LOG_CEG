@@ -1,0 +1,101 @@
+            name            | starts | finishes | balance 
+----------------------------+--------+----------+---------
+ Streeter Dr & Grand Ave    |  39726 |    45391 |    5665
+ Lake Shore Dr & Monroe St  |  26309 |    21642 |   -4667
+ Lake Shore Dr & North Blvd |  21845 |    27491 |    5646
+ Michigan Ave & Oak St      |  20300 |    21319 |    1019
+ Canal St & Adams St        |  20176 |    16833 |   -3343
+(5 rows)
+
+              name              | starts | finishes | percent_returned | risk 
+--------------------------------+--------+----------+------------------+------
+ Columbus Dr & Randolph St      |  14766 |     9846 |             66.7 | HIGH
+ Canal St & Monroe St           |   6055 |     3635 |             60.0 | HIGH
+ Buckingham Fountain            |   4985 |     3946 |             79.2 | HIGH
+ Field Museum                   |   4740 |     3413 |             72.0 | HIGH
+ Wells St & Walton St           |   3406 |     2370 |             69.6 | HIGH
+ Artesian Ave & Hubbard St      |   2366 |     1500 |             63.4 | HIGH
+ DuSable Museum                 |    257 |      205 |             79.8 | HIGH
+ Princeton Ave & 47th St        |    108 |       83 |             76.9 | HIGH
+ Austin Blvd & Madison St       |     85 |       56 |             65.9 | HIGH
+ Cottage Grove Ave & 83rd St    |     65 |       51 |             78.5 | HIGH
+ Vernon Ave & 79th St           |     39 |       29 |             74.4 | HIGH
+ State St & 76th St             |     35 |       22 |             62.9 | HIGH
+ Halsted St & 59th St           |     24 |       19 |             79.2 | HIGH
+ Throop St & 52nd St            |     22 |       15 |             68.2 | HIGH
+ Halsted St & 69th St           |     21 |       16 |             76.2 | HIGH
+ Kenton Ave & Madison St        |     21 |       16 |             76.2 | HIGH
+ Cicero Ave & Flournoy St       |     14 |       11 |             78.6 | HIGH
+ Ashland Ave & 66th St          |     14 |        6 |             42.9 | HIGH
+ Kostner Ave & Lake St          |     12 |        7 |             58.3 | HIGH
+ Vincennes Ave & 75th St        |     12 |        8 |             66.7 | HIGH
+ South Chicago Ave & Elliot Ave |     10 |        7 |             70.0 | HIGH
+ May St & 69th St               |      9 |        4 |             44.4 | HIGH
+ Rhodes Ave & 71st St           |      5 |        3 |             60.0 | HIGH
+ Racine Ave & 61st St           |      3 |        2 |             66.7 | HIGH
+(24 rows)
+
+    name    | rides 
+------------+-------
+ Subscriber |  6189
+ Customer   |  2153
+(2 rows)
+
+  ride_day  | rides 
+------------+-------
+ 2019-08-28 |    18
+ 2019-08-10 |    16
+ 2019-08-08 |    14
+ 2019-09-14 |    14
+ 2019-09-19 |    14
+(5 rows)
+
+ rides |  mean_duration  
+-------+-----------------
+   294 | 00:25:24.401361
+(1 row)
+
+ ride_hour | rides | place 
+-----------+-------+-------
+        17 |  1100 |     1
+        18 |   860 |     2
+        16 |   687 |     3
+        19 |   643 |     4
+        13 |   513 |     5
+        14 |   467 |     6
+        15 |   451 |     7
+        12 |   427 |     8
+        20 |   385 |     9
+        11 |   375 |    10
+        21 |   356 |    11
+        22 |   323 |    12
+        10 |   291 |    13
+         8 |   264 |    14
+         9 |   241 |    15
+        23 |   238 |    16
+         7 |   204 |    17
+         6 |   142 |    18
+         0 |   107 |    19
+         1 |    88 |    20
+         2 |    61 |    21
+         3 |    52 |    22
+         5 |    42 |    23
+         4 |    25 |    24
+(24 rows)
+
+              name               | rides 
+---------------------------------+-------
+ Kedzie Ave & Milwaukee Ave      |    53
+ Central Park Ave & Elbridge Ave |    44
+ Kimball Ave & Belmont Ave       |    37
+ Avers Ave & Belmont Ave         |    36
+ Lincoln Ave & Roscoe St         |    28
+(5 rows)
+
+  name   | jobs | total_usd 
+---------+------+-----------
+ Тормоза |    1 |     20.00
+ Шины    |    1 |     16.00
+ Цепь    |    1 |     12.50
+(3 rows)
+

@@ -1,0 +1,30 @@
+Limit  (cost=23472.38..23472.39 rows=5 width=12) (actual time=41.030..41.572 rows=5 loops=1)
+  Buffers: shared hit=117 read=13673
+  ->  Sort  (cost=23472.38..23476.39 rows=1604 width=12) (actual time=41.028..41.568 rows=5 loops=1)
+        Sort Key: (count(*)) DESC, ((trips.started_at)::date)
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=117 read=13673
+        ->  Finalize GroupAggregate  (cost=23251.44..23445.74 rows=1604 width=12) (actual time=40.868..41.548 rows=92 loops=1)
+              Group Key: ((trips.started_at)::date)
+              Buffers: shared hit=114 read=13673
+              ->  Gather Merge  (cost=23251.44..23419.01 rows=1336 width=12) (actual time=40.855..41.515 rows=241 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=114 read=13673
+                    ->  Partial GroupAggregate  (cost=22251.42..22264.78 rows=668 width=12) (actual time=38.991..39.050 rows=80 loops=3)
+                          Group Key: ((trips.started_at)::date)
+                          Buffers: shared hit=114 read=13673
+                          ->  Sort  (cost=22251.42..22253.09 rows=668 width=4) (actual time=38.981..38.994 rows=240 loops=3)
+                                Sort Key: ((trips.started_at)::date)
+                                Sort Method: quicksort  Memory: 25kB
+                                Buffers: shared hit=114 read=13673
+                                Worker 0:  Sort Method: quicksort  Memory: 25kB
+                                Worker 1:  Sort Method: quicksort  Memory: 25kB
+                                ->  Parallel Seq Scan on trips  (cost=0.00..22220.08 rows=668 width=4) (actual time=0.271..38.895 rows=240 loops=3)
+                                      Filter: (end_station_id = 497)
+                                      Rows Removed by Filter: 546666
+                                      Buffers: shared read=13673
+Planning:
+  Buffers: shared hit=87 read=31 dirtied=2
+Planning Time: 0.602 ms
+Execution Time: 41.648 ms

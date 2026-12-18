@@ -1,0 +1,32 @@
+Limit  (cost=23576.95..23576.96 rows=5 width=44) (actual time=37.820..37.880 rows=5 loops=1)
+  Buffers: shared hit=115 read=13681
+  ->  Sort  (cost=23576.95..23580.12 rows=1270 width=44) (actual time=37.819..37.877 rows=5 loops=1)
+        Sort Key: (count(*)) DESC, s.station_id
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=115 read=13681
+        ->  GroupAggregate  (cost=23250.05..23555.86 rows=1270 width=44) (actual time=37.276..37.843 rows=157 loops=1)
+              Group Key: s.station_id
+              Buffers: shared hit=112 read=13681
+              ->  Merge Join  (cost=23250.05..23535.14 rows=1604 width=36) (actual time=37.267..37.756 rows=720 loops=1)
+                    Merge Cond: (trips.start_station_id = s.station_id)
+                    Buffers: shared hit=112 read=13681
+                    ->  Gather Merge  (cost=23249.77..23436.58 rows=1604 width=4) (actual time=37.119..37.286 rows=720 loops=1)
+                          Workers Planned: 2
+                          Workers Launched: 2
+                          Buffers: shared hit=112 read=13673
+                          ->  Sort  (cost=22249.75..22251.42 rows=668 width=4) (actual time=35.232..35.242 rows=240 loops=3)
+                                Sort Key: trips.start_station_id
+                                Sort Method: quicksort  Memory: 25kB
+                                Buffers: shared hit=112 read=13673
+                                Worker 0:  Sort Method: quicksort  Memory: 25kB
+                                Worker 1:  Sort Method: quicksort  Memory: 25kB
+                                ->  Parallel Seq Scan on trips  (cost=0.00..22218.41 rows=668 width=4) (actual time=0.059..35.139 rows=240 loops=3)
+                                      Filter: (end_station_id = 497)
+                                      Rows Removed by Filter: 546666
+                                      Buffers: shared read=13673
+                    ->  Index Scan using stations_pkey on stations s  (cost=0.28..75.33 rows=1270 width=36) (actual time=0.138..0.331 rows=608 loops=1)
+                          Buffers: shared read=8
+Planning:
+  Buffers: shared hit=87 read=26
+Planning Time: 0.758 ms
+Execution Time: 37.941 ms

@@ -1,0 +1,25 @@
+Sort  (cost=14488.05..14510.32 rows=8907 width=48) (actual time=50.454..50.458 rows=24 loops=1)
+  Sort Key: (dense_rank() OVER (?)), (EXTRACT(hour FROM trips.started_at))
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=6 read=5467
+  ->  WindowAgg  (cost=13725.58..13903.72 rows=8907 width=48) (actual time=50.429..50.440 rows=24 loops=1)
+        Buffers: shared read=5467
+        ->  Sort  (cost=13725.58..13747.84 rows=8907 width=40) (actual time=50.422..50.425 rows=24 loops=1)
+              Sort Key: (count(*)) DESC
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared read=5467
+              ->  HashAggregate  (cost=13029.91..13141.25 rows=8907 width=40) (actual time=50.385..50.412 rows=24 loops=1)
+                    Group Key: EXTRACT(hour FROM trips.started_at)
+                    Batches: 1  Memory Usage: 409kB
+                    Buffers: shared read=5467
+                    ->  Bitmap Heap Scan on trips  (cost=101.52..12985.33 rows=8915 width=32) (actual time=1.625..48.539 rows=8342 loops=1)
+                          Recheck Cond: (start_station_id = 117)
+                          Heap Blocks: exact=5457
+                          Buffers: shared read=5467
+                          ->  Bitmap Index Scan on idx_start  (cost=0.00..99.29 rows=8915 width=0) (actual time=0.864..0.866 rows=8342 loops=1)
+                                Index Cond: (start_station_id = 117)
+                                Buffers: shared read=10
+Planning:
+  Buffers: shared hit=123 read=37
+Planning Time: 0.634 ms
+Execution Time: 50.705 ms

@@ -1,0 +1,21 @@
+Limit  (cost=4649.24..4649.25 rows=5 width=12) (actual time=5.613..5.614 rows=5 loops=1)
+  Buffers: shared hit=6 read=652
+  ->  Sort  (cost=4649.24..4653.25 rows=1604 width=12) (actual time=5.611..5.612 rows=5 loops=1)
+        Sort Key: (count(*)) DESC, ((trips.started_at)::date)
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=6 read=652
+        ->  HashAggregate  (cost=4602.55..4622.60 rows=1604 width=12) (actual time=5.571..5.584 rows=92 loops=1)
+              Group Key: (trips.started_at)::date
+              Batches: 1  Memory Usage: 73kB
+              Buffers: shared read=652
+              ->  Bitmap Heap Scan on trips  (cost=20.86..4594.53 rows=1604 width=4) (actual time=0.130..5.383 rows=720 loops=1)
+                    Recheck Cond: (end_station_id = 497)
+                    Heap Blocks: exact=649
+                    Buffers: shared read=652
+                    ->  Bitmap Index Scan on idx_end  (cost=0.00..20.46 rows=1604 width=0) (actual time=0.067..0.068 rows=720 loops=1)
+                          Index Cond: (end_station_id = 497)
+                          Buffers: shared read=3
+Planning:
+  Buffers: shared hit=118 read=35
+Planning Time: 0.576 ms
+Execution Time: 5.688 ms

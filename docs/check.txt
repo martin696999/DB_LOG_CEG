@@ -1,0 +1,19 @@
+OK. Поездок, выдач и возвратов поровну: 1640718
+Первая поездка: (23479388, 3591, 117, 497, 1, datetime.datetime(2019, 7, 1, 0, 0, 27), datetime.datetime(2019, 7, 1, 0, 20, 41))
+-- Q1. Пять станций с наибольшим числом выдач в выборке и их баланс. Первая строка: ('Streeter Dr & Grand Ave', 39726, 45391, 5665)
+-- Q2. На каких станциях возвраты составляют меньше 80% выдач? Первая строка: ('Columbus Dr & Randolph St', 14766, 9846, Decimal('66.7'), 'HIGH')
+-- Q3. Какие категории чаще берут велосипед на станции 117? Первая строка: ('Subscriber', 6189)
+-- Q4. В какие дни старта было больше всего поездок с финишем на станции 497? Первая строка: (datetime.date(2019, 8, 28), 18)
+-- Q5. Как часто использовали велосипед 3591 и сколько поездки длились в среднем? Первая строка: (294, datetime.timedelta(seconds=1524, microseconds=401361))
+-- Q6. Рейтинг часов выдачи на станции 117. Одинаковому спросу присваиваем одно место. Первая строка: (Decimal('17'), 1100, 1)
+-- Q7. Откуда чаще всего приезжали на станцию 497? Первая строка: ('Kedzie Ave & Milwaukee Ave', 53)
+OK 42501 permission denied for table mechanics
+OK 42501 permission denied for table trips
+OK 42501 permission denied for table repairs
+OK P0001 Возврат должен быть позже выдачи
+OK 23503 insert or update on table "trips" violates foreign key constraint "trips_bike_id_fkey"
+OK 23514 new row for relation "repairs" violates check constraint "repairs_cost_usd_check"
+OK 42501 permission denied for table audit_log
+OK 42501 permission denied for table audit_log
+OK. Аудит: [('INSERT', None, '10.00'), ('UPDATE', '10.00', '12.00'), ('DELETE', '12.00', None)]
+Тестовые изменения отменены

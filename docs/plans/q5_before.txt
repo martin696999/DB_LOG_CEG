@@ -1,0 +1,16 @@
+Finalize Aggregate  (cost=23219.51..23219.52 rows=1 width=24) (actual time=41.933..42.582 rows=1 loops=1)
+  Buffers: shared read=13673
+  ->  Gather  (cost=23219.29..23219.50 rows=2 width=40) (actual time=41.764..42.572 rows=3 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared read=13673
+        ->  Partial Aggregate  (cost=22219.29..22219.30 rows=1 width=40) (actual time=39.559..39.561 rows=1 loops=3)
+              Buffers: shared read=13673
+              ->  Parallel Seq Scan on trips  (cost=0.00..22218.41 rows=118 width=16) (actual time=1.301..39.457 rows=98 loops=3)
+                    Filter: (bike_id = 3591)
+                    Rows Removed by Filter: 546808
+                    Buffers: shared read=13673
+Planning:
+  Buffers: shared hit=79 read=33 dirtied=3
+Planning Time: 0.422 ms
+Execution Time: 42.639 ms

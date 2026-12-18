@@ -1,0 +1,13 @@
+Aggregate  (cost=1018.81..1018.82 rows=1 width=24) (actual time=5.943..5.944 rows=1 loops=1)
+  Buffers: shared read=297
+  ->  Bitmap Heap Scan on trips  (cost=6.63..1016.68 rows=284 width=16) (actual time=0.073..5.828 rows=294 loops=1)
+        Recheck Cond: (bike_id = 3591)
+        Heap Blocks: exact=294
+        Buffers: shared read=297
+        ->  Bitmap Index Scan on idx_bike  (cost=0.00..6.56 rows=284 width=0) (actual time=0.040..0.040 rows=294 loops=1)
+              Index Cond: (bike_id = 3591)
+              Buffers: shared read=3
+Planning:
+  Buffers: shared hit=108 read=40
+Planning Time: 0.746 ms
+Execution Time: 6.000 ms
